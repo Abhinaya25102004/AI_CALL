@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sales Call Simulator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Sales Outreach</p>
+          <h1>Launch a polished outbound call demo in seconds.</h1>
+          <p class="subtitle">
+            Enter a phone number, click Call, and watch the simulator guide the conversation through a booking flow.
+          </p>
+        </div>
+        <div class="control-panel">
+          <label for="phone-number">Phone number</label>
+          <input id="phone-number" type="tel" placeholder="+1 234 567 8900" />
+          <button id="call-button">Call</button>
+          <div id="status" class="status idle">Ready to place a call.</div>
+          <div class="signal" id="signal">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <div class="card">
+          <h2>Booking flow</h2>
+          <p>The voice webhook will offer a brief course overview or book a free demo.</p>
+        </div>
+        <div class="card">
+          <h2>Simulation mode</h2>
+          <p>Local testing works without a paid Twilio account when simulation is enabled.</p>
+        </div>
+      </section>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
