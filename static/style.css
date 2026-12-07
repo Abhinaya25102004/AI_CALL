@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #07111f, #14213d);
+  color: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #1d4ed8, transparent 25%), linear-gradient(135deg, #07111f, #14213d);
+}
+.app-shell { width: min(1120px, 100% - 2rem); padding: 2rem 0; }
+.hero-card {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 2rem;
+  background: rgba(10, 18, 31, 0.78);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.eyebrow { text-transform: uppercase; letter-spacing: 0.25em; color: #93c5fd; font-size: 0.8rem; }
+h1 { font-size: clamp(2rem, 3vw, 2.8rem); margin: 0.25rem 0 0.75rem; }
+.subtitle { color: #cbd5e1; line-height: 1.6; }
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: rgba(255,255,255,0.04);
+  padding: 1.2rem;
+  border-radius: 18px;
+}
+input, button {
+  border-radius: 12px;
+  border: none;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+}
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-weight: 700;
+  transition: transform 120ms ease;
+}
+button:hover { transform: translateY(-1px); }
+.status {
+  padding: 0.7rem;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #bbf7d0;
+}
+.status.connecting { background: rgba(250, 204, 21, 0.2); color: #fde68a; }
+.status.error { background: rgba(248, 113, 113, 0.2); color: #fecaca; }
+.signal {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-end;
+  height: 24px;
+}
+.signal span {
+  display: block;
+  width: 6px;
+  border-radius: 999px;
+  background: #60a5fa;
+  animation: pulse 1s infinite ease-in-out;
+}
+.signal span:nth-child(2) { animation-delay: .15s; }
+.signal span:nth-child(3) { animation-delay: .3s; }
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.card { background: rgba(255,255,255,0.04); border-radius: 18px; padding: 1.2rem; }
+@keyframes pulse {
+  0%, 100% { height: 6px; opacity: 0.65; }
+  50% { height: 18px; opacity: 1; }
+}
+@media (max-width: 760px) {
+  .hero-card { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+}
